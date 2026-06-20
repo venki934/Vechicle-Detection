@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Surveillance Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+body::before, body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(160px);
+    z-index:-1;
+}
+
+body::before{
+    background:#2563eb;
+    top:-150px;
+    left:-150px;
+    opacity:0.4;
+}
+
+body::after{
+    background:#06b6d4;
+    bottom:-150px;
+    right:-150px;
+    opacity:0.3;
+}
+
+/* TOP BAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:20px;
+    font-weight:600;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    background:#22c55e;
+    border-radius:50%;
+    animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0.3;}
+}
+
+/* SIDEBAR */
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    padding:20px;
+    background:rgba(255,255,255,0.04);
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar h3{
+    margin-bottom:20px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cbd5e1;
+    padding:10px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:rgba(37,99,235,0.3);
+    color:white;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    font-size:28px;
+    color:#60a5fa;
+}
+
+/* CONTENT GRID */
+.grid{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* LIVE FEED */
+.feed{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.video-box{
+    height:320px;
+    border-radius:12px;
+    background:#111827;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#64748b;
+    margin-top:10px;
+}
+
+/* RIGHT PANEL */
+.panel{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.alert{
+    padding:10px;
+    margin-top:10px;
+    border-left:3px solid #ef4444;
+    background:rgba(239,68,68,0.1);
+    border-radius:8px;
+}
+
+/* TABLE */
+.table{
+    margin-top:25px;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    padding:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    text-align:left;
+    color:#cbd5e1;
+}
+
+th{
+    color:white;
+}
+
+/* BUTTONS */
+.btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* QUICK ACTIONS */
+.actions{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+}
+
+/* NOTIFICATION */
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#22c55e;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="navbar">
+    <div class="logo">🚔 AI Traffic Surveillance</div>
+    <div class="status">
+        <div class="dot"></div>
+        <span>System Active</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Dashboard</h3>
+
+        <div class="menu">
+            <a href="#">🏠 Home</a>
+            <a href="C:\Users\Venkitesh\Desktop\Vehicle Detection System\upload.html">📤 Upload</a>
+            <a href="#">🎥 Live Camera</a>
+            <a href="#">📊 Reports</a>
+            <a href="#">📁 History</a>
+            <a href="#">🚪 Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Vehicles</p>
+                <h2 id="v1">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Violations</p>
+                <h2 id="v2">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Helmet Cases</p>
+                <h2 id="v3">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Active Cameras</p>
+                <h2>12</h2>
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+        <div class="grid">
+
+            <!-- LIVE FEED -->
+            <div class="feed">
+                <h3>📹 Live Detection Feed</h3>
+
+                <div class="video-box">
+                    LIVE CAMERA STREAM HERE
+                </div>
+
+                <div class="actions">
+                    <button class="btn" onclick="notify()">Start Detection</button>
+                    <button class="btn">Stop</button>
+                    <button class="btn">Capture</button>
+                </div>
+            </div>
+
+            <!-- ALERT PANEL -->
+            <div class="panel">
+                <h3>⚠ Alerts</h3>
+
+                <div class="alert">No Helmet detected - Vehicle #KA01AB1234</div>
+                <div class="alert">Overspeed detected on Highway 12</div>
+                <div class="alert">Suspicious vehicle tracked</div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table">
+            <h3>📋 Recent Violations</h3>
+
+            <table>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+
+                <tr>
+                    <td>Bike</td>
+                    <td>No Helmet</td>
+                    <td>10:45 AM</td>
+                </tr>
+
+                <tr>
+                    <td>Car</td>
+                    <td>OK</td>
+                    <td>10:50 AM</td>
+                </tr>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Detection Started 🚨</div>
+
+<script>
+
+// animated counters
+let v1 = 120;
+let v2 = 45;
+let v3 = 30;
+
+function animate(){
+    document.getElementById("v1").innerText = v1++;
+    document.getElementById("v2").innerText = v2++;
+    document.getElementById("v3").innerText = v3++;
+}
+
+setInterval(animate, 1000);
+
+// notification
+function notify(){
+    let toast = document.getElementById("toast");
+    toast.style.display = "block";
+
+    setTimeout(()=>{
+        toast.style.display = "none";
+    },2000);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Officer Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Glow Background */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(160px);
+    top:-200px;
+    left:-200px;
+    opacity:0.4;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#06b6d4;
+    border-radius:50%;
+    filter:blur(150px);
+    bottom:-200px;
+    right:-200px;
+    opacity:0.3;
+}
+
+/* Main Container */
+
+.container{
+    width:1050px;
+    height:620px;
+    display:flex;
+    border-radius:25px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    z-index:1;
+}
+
+/* LEFT SECTION */
+
+.left{
+    flex:1;
+    padding:60px;
+    background:linear-gradient(
+        135deg,
+        rgba(37,99,235,0.9),
+        rgba(15,23,42,0.95)
+    );
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    color:white;
+    font-size:46px;
+    margin-bottom:20px;
+}
+
+.left p{
+    color:#cbd5e1;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.scan-box{
+    width:320px;
+    height:180px;
+    border:2px solid rgba(255,255,255,0.2);
+    margin-top:40px;
+    border-radius:15px;
+    position:relative;
+    overflow:hidden;
+}
+
+.scan-line{
+    width:100%;
+    height:4px;
+    background:#22c55e;
+    position:absolute;
+    animation:scan 3s linear infinite;
+    box-shadow:0 0 20px #22c55e;
+}
+
+@keyframes scan{
+
+    0%{
+        top:0;
+    }
+
+    100%{
+        top:100%;
+    }
+}
+
+/* RIGHT SECTION */
+
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(15,23,42,0.8);
+}
+
+.login-box{
+    width:380px;
+}
+
+.login-box h2{
+    color:white;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+/* INPUTS */
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+    display:block;
+    color:#cbd5e1;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    outline:none;
+    border:1px solid transparent;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border:1px solid #2563eb;
+    box-shadow:0 0 15px rgba(37,99,235,0.5);
+}
+
+/* OPTIONS */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.options a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(37,99,235,0.4);
+}
+
+/* REGISTER LINK */
+
+.register-link{
+    margin-top:18px;
+    text-align:center;
+    color:#cbd5e1;
+    font-size:15px;
+}
+
+.register-link a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.register-link a:hover{
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .container{
+        width:95%;
+        height:auto;
+        flex-direction:column;
+    }
+
+    .left{
+        padding:40px;
+    }
+
+    .left h1{
+        font-size:36px;
+    }
+
+    .scan-box{
+        width:100%;
+    }
+
+    .right{
+        padding:40px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <h1>AI Helmet Detection System</h1>
+
+        <p>
+            Smart surveillance platform for real-time helmet violation detection,
+            vehicle monitoring, and traffic enforcement using AI.
+        </p>
+
+        <div class="scan-box">
+            <div class="scan-line"></div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <h2>Officer Login</h2>
+
+            <p>
+                Access the monitoring dashboard securely.
+            </p>
+
+            <form onsubmit="loginOfficer(event)">
+
+                <div class="input-group">
+
+                    <label>Officer ID</label>
+
+                    <input
+                        type="text"
+                        id="officerid"
+                        placeholder="Enter Officer ID"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter Password"
+                        required
+                    >
+
+                </div>
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot Password?</a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <div class="register-link">
+
+                    New Officer?
+
+                    <a href="register.html">
+                        Register Here
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function loginOfficer(event){
+
+    event.preventDefault();
+
+    const data = {
+
+        officer_id: document.getElementById("officerid").value,
+
+        password: document.getElementById("password").value
+    };
+
+    console.log(data);
+
+    try{
+
+        const response = await fetch("http://127.0.0.1:8000/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        console.log(result);
+
+        alert(result.message);
+
+        if(result.success){
+
+            window.location.href = "home.html";
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Server Connection Failed ❌");
+    }
+
+}
+
+</script>
+
+</body>
+</html>

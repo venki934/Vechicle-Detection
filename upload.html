@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Helmet Detection Upload</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= BASE ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Glow Background */
+
+body::before,
+body::after{
+
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(160px);
+    z-index:-1;
+}
+
+body::before{
+    background:#2563eb;
+    top:-150px;
+    left:-150px;
+    opacity:0.4;
+}
+
+body::after{
+    background:#06b6d4;
+    bottom:-150px;
+    right:-150px;
+    opacity:0.3;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+
+    width:100%;
+    padding:20px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(255,255,255,0.05);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(15px);
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.logout-btn{
+
+    padding:10px 20px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#ef4444;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:40px;
+
+    padding:40px;
+
+    flex-wrap:wrap;
+
+    align-items:flex-start;
+}
+
+/* ================= CARD ================= */
+
+.card{
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+/* ================= UPLOAD BOX ================= */
+
+.upload-box{
+    width:420px;
+}
+
+.drop-area{
+
+    height:240px;
+
+    border:2px dashed #60a5fa;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    flex-direction:column;
+
+    transition:0.3s;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.drop-area:hover{
+    background:rgba(96,165,250,0.1);
+}
+
+.drop-area p{
+    color:#cbd5e1;
+}
+
+input[type="file"]{
+    display:none;
+}
+
+/* PREVIEW IMAGE */
+
+.preview{
+
+    width:100%;
+
+    height:320px;
+
+    margin-top:15px;
+
+    border-radius:12px;
+
+    display:none;
+
+    object-fit:contain;
+
+    border:2px solid rgba(37,99,235,0.3);
+
+    background:black;
+}
+
+/* BUTTONS */
+
+.btn{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+/* ================= RESULT BOX ================= */
+
+.result-box{
+    width:520px;
+}
+
+.result-title{
+    margin-bottom:15px;
+}
+
+/* RESULT IMAGE */
+
+.result-image{
+
+    width:100%;
+
+    height:450px;
+
+    background:#111827;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    border:2px solid rgba(96,165,250,0.3);
+}
+
+.result-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    display:none;
+
+    background:black;
+}
+
+#placeholder{
+    color:#94a3b8;
+}
+
+/* STATUS */
+
+.status{
+
+    margin-top:15px;
+
+    color:#cbd5e1;
+}
+
+/* PROGRESS BAR */
+
+.bar{
+
+    width:100%;
+
+    height:8px;
+
+    background:#1e293b;
+
+    border-radius:10px;
+
+    margin-top:10px;
+
+    overflow:hidden;
+}
+
+.progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:#22c55e;
+
+    border-radius:10px;
+
+    transition:0.3s;
+}
+
+/* RESULT TEXT */
+
+.result-text{
+
+    margin-top:15px;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    display:none;
+
+    font-weight:500;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .upload-box,
+    .result-box{
+        width:100%;
+        max-width:520px;
+    }
+
+    .header{
+        padding:20px;
+    }
+
+    .header h1{
+        font-size:22px;
+    }
+}/* ================= DETAILS PANEL ================= */
+
+.details-panel{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    display:none;
+}
+
+.details-panel h3{
+
+    margin-bottom:15px;
+
+    color:#60a5fa;
+}
+#ownerPanel{
+    display:none;
+    margin-top:20px;
+}
+
+#ownerPanel h3{
+    color:#22c55e;
+}
+
+.detail-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:10px 0;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+
+    color:#e2e8f0;
+}
+
+.detail-item:last-child{
+    border-bottom:none;
+}
+/* ================= ANALYTICS SECTION ================= */
+
+.analytics-section,
+.owner-section{
+
+    width:95%;
+    max-width:1100px;
+
+    margin:30px auto;
+
+    display:none;
+}
+
+.section-title{
+
+    margin-bottom:20px;
+
+    color:#60a5fa;
+
+    font-size:24px;
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:0.3s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 25px rgba(37,99,235,0.3);
+}
+
+.icon{
+
+    font-size:35px;
+
+    margin-bottom:10px;
+}
+
+.label{
+
+    color:#94a3b8;
+
+    font-size:14px;
+}
+
+.value{
+
+    margin-top:10px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:white;
+}
+
+.violation-card{
+
+    border:1px solid rgba(239,68,68,0.3);
+}
+
+.time-box{
+
+    margin-top:20px;
+
+    background:rgba(255,255,255,0.05);
+
+    padding:18px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    color:#cbd5e1;
+}
+
+/* ================= OWNER CARD ================= */
+
+.owner-card{
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:flex-start;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:25px;
+}
+
+.owner-avatar{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    background:rgba(34,197,94,0.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:40px;
+}
+
+.owner-info{
+
+    flex:1;
+}
+
+.owner-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:14px 0;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.owner-row span{
+
+    color:#94a3b8;
+}
+
+.owner-row strong{
+
+    color:white;
+}
+
+@media(max-width:768px){
+
+    .owner-card{
+
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+    .owner-info{
+
+        width:100%;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h1>🧠 AI Helmet Detection Dashboard</h1>
+
+    <button class="logout-btn" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+    <!-- ================= UPLOAD BOX ================= -->
+
+    <div class="card upload-box">
+
+        <label class="drop-area">
+
+            <p>
+                📤 Click or Drop Image Here
+            </p>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+            >
+
+        </label>
+
+        <img id="preview" class="preview">
+
+        <button class="btn" onclick="analyze()">
+            🚀 Run AI Detection
+        </button>
+
+        <button class="btn" onclick="resetAll()">
+            🔄 Reset
+        </button>
+
+    </div>
+
+    <!-- ================= RESULT BOX ================= -->
+
+    <div class="card result-box">
+
+        <h3 class="result-title">
+            Detection Output
+        </h3>
+
+        <div class="result-image">
+
+            <img id="resultImg" class="result-image-preview">
+
+            <p id="placeholder">
+                YOLO Result Image Will Appear Here
+            </p>
+
+        </div>
+
+        <div class="status" id="status">
+            Waiting for image...
+        </div>
+
+        <div class="bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="result-text" id="resultText"></div>
+
+    </div>
+
+</div>
+<!-- ================= AI ANALYTICS PANEL ================= -->
+
+<div class="analytics-section" id="detailsPanel">
+
+    <h2 class="section-title">📊 Detection Analytics</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="icon">🏍️</div>
+            <div class="label">Vehicle Type</div>
+            <div class="value" id="vehicleType">-</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🪖</div>
+            <div class="label">Helmet Status</div>
+            <div class="value" id="helmetStatus">-</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🎯</div>
+            <div class="label">Confidence</div>
+            <div class="value" id="confidence">-</div>
+        </div>
+
+        <div class="stat-card violation-card">
+            <div class="icon">💰</div>
+            <div class="label">Fine Amount</div>
+            <div class="value" id="fineAmount">-</div>
+        </div>
+
+    </div>
+
+    <div class="time-box">
+        ⏱ Detection Time:
+        <span id="detectTime">-</span>
+    </div>
+
+</div>
+
+
+
+<!-- ================= OWNER DETAILS ================= -->
+
+<div class="owner-section" id="ownerPanel">
+
+    <h2 class="section-title">
+        🚔 Vehicle Owner Information
+    </h2>
+
+    <div class="owner-card">
+
+        <div class="owner-avatar">
+            👤
+        </div>
+
+        <div class="owner-info">
+
+            <div class="owner-row">
+                <span>Plate Number</span>
+                <strong id="plateNumber">-</strong>
+            </div>
+
+            <div class="owner-row">
+                <span>Owner Name</span>
+                <strong id="ownerName">-</strong>
+            </div>
+
+            <div class="owner-row">
+                <span>Phone</span>
+                <strong id="ownerPhone">-</strong>
+            </div>
+
+            <div class="owner-row">
+                <span>Email</span>
+                <strong id="ownerEmail">-</strong>
+            </div>
+
+            <div class="owner-row">
+                <span>Address</span>
+                <strong id="ownerAddress">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+   
+
+</div>
+
+<script>
+
+let fileInput = document.getElementById("fileInput");
+
+let preview = document.getElementById("preview");
+
+let selectedFile = null;
+
+/* ================= IMAGE PREVIEW ================= */
+
+fileInput.addEventListener("change", function(){
+
+    selectedFile = this.files[0];
+
+    if(!selectedFile){
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e){
+
+        preview.src = e.target.result;
+
+        preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(selectedFile);
+});
+
+/* ================= AI DETECTION ================= */
+
+async function analyze(){
+
+    if(!selectedFile){
+
+        alert("Please upload an image first!");
+
+        return;
+    }
+
+    let formData = new FormData();
+
+    formData.append("file", selectedFile);
+
+    let progress = document.getElementById("progress");
+
+    let status = document.getElementById("status");
+
+    let resultText = document.getElementById("resultText");
+
+    status.innerText = "Uploading & Processing AI Model...";
+
+    progress.style.width = "0%";
+
+    let width = 0;
+
+    let loader = setInterval(()=>{
+
+        if(width < 90){
+
+            width += 5;
+
+            progress.style.width = width + "%";
+        }
+
+    },100);
+
+    try{
+
+        let response = await fetch("http://127.0.0.1:8000/detect", {
+
+            method: "POST",
+
+            body: formData
+        });
+
+        let data = await response.json();
+        console.log("API Response:", data);
+       
+
+        clearInterval(loader);
+
+        progress.style.width = "100%";
+
+        status.innerText = "Detection Completed ✔";
+
+        // SHOW RESULT IMAGE
+
+       const img = document.getElementById("resultImg");
+
+img.onload = function () {
+    console.log("Image loaded successfully");
+};
+
+img.onerror = function () {
+
+    console.log("Image failed to load");
+
+    console.log("Image URL:", img.src);
+
+};
+   
+
+
+img.src = data.result_image + "?t=" + new Date().getTime();
+
+img.style.display = "block";
+
+document.getElementById("placeholder").style.display = "none";
+        // RESULT TEXT
+
+        resultText.style.display = "block";
+/* ================= SHOW DETAILS PANEL ================= */
+
+document.getElementById("detailsPanel").style.display = "block";
+
+document.getElementById("vehicleType").innerText = "Motorcycle";
+
+if(data.violation){
+
+    document.getElementById("helmetStatus").innerText =
+    "No Helmet ❌";
+
+    document.getElementById("fineAmount").innerText =
+    "₹500";
+
+}
+
+else{
+
+    document.getElementById("helmetStatus").innerText =
+    "Helmet Detected ✅";
+
+    document.getElementById("fineAmount").innerText =
+    "No Fine";
+}
+
+document.getElementById("confidence").innerText =
+"94%";
+
+let now = new Date();
+
+document.getElementById("detectTime").innerText =
+now.toLocaleTimeString();
+
+// =========================
+// OWNER DETAILS
+// =========================
+
+if(data.plate_found){
+
+    document.getElementById("ownerPanel").style.display =
+    "block";
+
+    document.getElementById("plateNumber").innerText =
+    data.plate_number || "Not Read";
+
+    if(data.owner_details){
+
+        document.getElementById("ownerName").innerText =
+        data.owner_details.owner_name;
+
+        document.getElementById("ownerPhone").innerText =
+        data.owner_details.phone;
+
+        document.getElementById("ownerEmail").innerText =
+        data.owner_details.email;
+
+        document.getElementById("ownerAddress").innerText =
+        data.owner_details.address;
+    }
+    else{
+
+        document.getElementById("ownerName").innerText =
+        "Not Found";
+
+        document.getElementById("ownerPhone").innerText =
+        "-";
+
+        document.getElementById("ownerEmail").innerText =
+        "-";
+
+        document.getElementById("ownerAddress").innerText =
+        "-";
+    }
+}
+
+        if(data.violation){
+
+            resultText.innerText =
+            "🚨 Helmet Violation Detected (Fine ₹500)";
+
+            resultText.style.background =
+            "rgba(239,68,68,0.2)";
+
+            resultText.style.color = "#ffffff";
+
+        }
+
+        else{
+
+            resultText.innerText =
+            "✔ No Violation Found";
+
+            resultText.style.background =
+            "rgba(34,197,94,0.2)";
+
+            resultText.style.color = "#ffffff";
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        clearInterval(loader);
+
+        status.innerText = "Server Error ❌";
+
+        alert("Failed to connect FastAPI server");
+    }
+}
+
+/* ================= RESET ================= */
+
+function resetAll(){
+
+    preview.style.display = "none";
+
+    preview.src = "";
+
+    selectedFile = null;
+
+    document.getElementById("resultImg").style.display = "none";
+
+    document.getElementById("resultImg").src = "";
+
+    document.getElementById("placeholder").style.display = "block";
+
+    document.getElementById("progress").style.width = "0%";
+
+    document.getElementById("status").innerText =
+    "Waiting for image...";
+
+    document.getElementById("resultText").style.display =
+    "none";
+    document.getElementById("detailsPanel").style.display =
+    "none";
+}
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    alert("Logged Out Successfully");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
